@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4b6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="世界史ドリル">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
+<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css">
+<style>
+:root{--acc:#1f4b6e;--acc-soft:#e1ebf4}@media (prefers-color-scheme:dark){:root{--acc:#8fb8dd;--acc-soft:#1c2c3a}}
+.hub{display:grid;gap:10px;margin-top:14px}
+.dc{display:flex;gap:12px;align-items:stretch;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-left:8px solid var(--a);border-radius:12px;padding:12px 14px}
+.dc:hover,.dc:focus-visible{border-color:var(--a);outline:none}.dc.off{opacity:.5;pointer-events:none;border-left-color:var(--line)}
+.dc .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:900;align-self:center}.dc.off .no{background:var(--line)}
+.dc .tx{flex:1}.dc b{display:block;font-size:19px;line-height:1.4}.dc small{display:block;color:var(--muted);font-size:12px}.dc .pg{font-size:12px;margin-top:6px}.dc .bar i{background:var(--a)}
+details{margin-top:22px;background:var(--soft);border-radius:10px;padding:10px 14px;font-size:13px}summary{font-weight:800;cursor:pointer}details p{margin:8px 0 0}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>世界史ドリル</h1><div class="sub">共通テスト「世界史探究」｜縦（国の流れ）と横（同じ時代）でつなぐ</div></div></header>
+<h2>時代をえらぶ</h2><div class="hub" id="hub"></div>
+<details><summary>ホーム画面に追加する（1回だけ）</summary>
+<p><b>iPhone・iPad</b>：Safari で開き、共有ボタン →「ホーム画面に追加」。<br><b>Android</b>：Chrome で開き、右上の︙ →「ホーム画面に追加」（または「アプリをインストール」）。</p>
+<p><b>注意</b>：ホーム画面のアイコンから開いたときと、ブラウザで開いたときでは、学習記録が別々に保存されます。いつも同じ開き方で使ってください。</p></details>
+<p class="foot">2回続けて正解すると「習得」になります。学習記録はこの端末のブラウザに保存されます。</p></div>
+<script>
+const D=[['kodai','古代','オリエント・ギリシア・ローマ・古代中国・古代インド（試作版）','#1f4b6e','#8fb8dd',1],
+['chusei','中世','中世ヨーロッパ・イスラーム世界・中国（隋唐〜宋元）','#2e6b4f','#7fd1a8',0],
+['kinsei','近世','大航海時代・ルネサンス・宗教改革・絶対王政・明清','#a8591a','#e8a768',0],
+['kindai','近代','市民革命・産業革命・帝国主義・アジアの動揺','#6d4c8f','#bda0dd',0],
+['gendai','現代','二つの世界大戦・冷戦・現代世界','#9c3a2e','#e08a7c',0]];
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+document.getElementById('hub').innerHTML=D.map((d,i)=>{const s=d[5]?get('kobun-hub-'+d[0]):null;
+ return `<a class="dc${d[5]?'':' off'}" ${d[5]?`href="${d[0]}/"`:''} style="--a:${d[3]}"><span class="no">${i+1}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small>
+ <span class="pg">${d[5]?(s&&s.n?`習得 ${s.m} / ${s.n} 問`:'はじめる'):'準備中'}</span>${d[5]?`<span class="bar"><i style="width:${s&&s.n?s.m/s.n*100:0}%"></i></span>`:''}</span></a>`}).join('');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

@@ -2,6 +2,6 @@ Drill({key:'sekaishi-kodai-v1',app:'kodai',title:'世界史 古代',hubName:'世
  sub:'オリエント・ギリシア・ローマ・古代中国・古代インド｜試作版',
  rule:'<b>縦と横</b>　<b>縦</b>＝同じ国・地域の流れを古い順に（③）、<b>横</b>＝同じ時代の他地域のようす（④）。縦と横を行き来すると、時代が立体的に見えてきます。',
  src:'範囲：山川出版『世界史探究』の古代にあたる内容（試作版）。問題と解説は新しく作成しています。',
- T,MODES:['term','who','order','yoko','cause','diff'],Q,
+ T,MODES:['term','who','order','yoko','cause','diff','fig'],Q,
  filters:[['all','全部'],['W','地中海世界'],['C','中国'],['I','インド・西アジア']],
  listLabel:'年表を見る（国・地域ごと／同じ時代）',listTitle:'年表',items:tl()});

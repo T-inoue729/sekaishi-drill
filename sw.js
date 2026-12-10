@@ -1,6 +1,6 @@
 // ネット優先（更新がすぐ届く）。取得できないときだけキャッシュを使う。
 const C='sekaishi-drill-v1';
-const FILES=["./icon-180.png", "./icon-192.png", "./icon-32.png", "./icon-512.png", "./index.html", "./kodai/data.js", "./kodai/gen.js", "./kodai/index.html", "./kodai/main.js", "./kodai/theme.css", "./manifest.webmanifest", "./shared/core.css", "./shared/core.js", "./", "./kodai/"];
+const FILES=["./chusei/data.js", "./chusei/index.html", "./chusei/main.js", "./chusei/theme.css", "./icon-180.png", "./icon-192.png", "./icon-32.png", "./icon-512.png", "./index.html", "./kodai/data.js", "./kodai/index.html", "./kodai/main.js", "./kodai/theme.css", "./manifest.webmanifest", "./shared/core.css", "./shared/core.js", "./shared/gen-history.js", "./", "./kodai/", "./chusei/"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;

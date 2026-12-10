@@ -78,3 +78,15 @@ textarea{width:100%;font:12px monospace;padding:8px;border:1.5px solid var(--lin
 .card:disabled{opacity:.5;cursor:default}
 
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:14px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* ---- 図・比較表示 ---- */
+.figbox{margin-top:8px}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig .nb{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .nq{fill:var(--acc-soft);stroke:var(--acc);stroke-width:2;stroke-dasharray:5 3}.fig .na{fill:var(--acc-soft);stroke:var(--acc);stroke-width:2.5}
+.fig text{fill:var(--ink);font-family:inherit}.fig .nm{font-size:15px;font-weight:700}.fig .pt{fill:var(--muted);font-size:11px}.fig .qm{font-size:22px;font-weight:900;fill:var(--acc)}.fig .ar{stroke:var(--muted);stroke-width:2;fill:none}.fig .ah{fill:var(--muted)}
+.mx{width:100%;border-collapse:collapse;font-size:11px;line-height:1.45;margin:6px 0}.mx th,.mx td{border:1px solid var(--line);padding:4px 5px;vertical-align:top;text-align:left}
+.mx thead th{background:var(--soft)}.mx tbody th{background:var(--soft);width:17%}.mx .hq{background:var(--acc-soft);text-align:center;font-size:20px;font-weight:900;color:var(--acc)}.mx .rv{background:var(--acc-soft);outline:2px solid var(--acc);font-weight:700}
+.tl{list-style:none;margin:8px 0 4px 8px;padding:0 0 0 4px;border-left:3px solid var(--acc)}.tl li{position:relative;padding:4px 0 4px 14px;font-size:14px}.tl li:before{content:'';position:absolute;left:-11px;top:11px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl .y{font-weight:800;color:var(--acc);margin-right:8px}.tl .gap{color:var(--muted);font-size:11px;padding:0 0 0 14px;list-style:none}.tl .gap:before{display:none}
+.cmp{display:grid;gap:8px;margin:8px 0}.cmp>div{border-radius:8px;padding:8px 10px;font-size:14px}.cmp small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.cmp>div{background:var(--card)}.cmp .you{border:2px solid var(--red)}.cmp .ans{border:2px solid var(--green)}.cmp span{display:block;margin-top:4px;font-size:13px;line-height:1.6}

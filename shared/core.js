@@ -61,7 +61,7 @@ function Drill(cfg){
   const q=run.qs[run.i];run.cur={q,opts:(cfg.build||defBuild)(q),done:false};
   $('app').innerHTML=`<div class="qh"><button class="back" id="bk1">◀ もどる</button><span>${run.i+1} / ${run.qs.length}</span><span class="tag">${T[q.t].name}</span></div>
   <div class="bar lg"><i style="width:${run.i/run.qs.length*100}%"></i></div>
-  <div class="qbox"><div class="qtext">${q.p}</div></div>
+  <div class="qbox"><div class="qtext">${q.p}</div>${q.pf?`<div class="figbox">${q.pf}</div>`:''}</div>
   <div id="steps"></div>
   <button class="big think" id="think">まず自分で答えを考えよう<small>考えたらタップして、選択肢を見る</small></button>
   <div class="opts" id="opts" hidden>${run.cur.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
@@ -76,7 +76,9 @@ function Drill(cfg){
   const c=run.cur;if(c.done)return;c.done=true;const q=c.q,ok=c.opts[i]===q.a;
   const p=P[q.id]||{s:0,n:0,w:0};p.n++;if(ok){p.s++;p.last='ok';run.sc++}else{p.s=0;p.w++;p.last='ng';run.miss.push(q)}P[q.id]=p;setLS(key,P);sync();
   document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(c.opts[j]===q.a)b.classList.add('ok');else if(j===i)b.classList.add('ng')});
-  $('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'○ 正解！':'× 残念'}</b><div>${ok?'':'正解：<b>'+q.a+'</b><br>'}${q.why}</div></div>
+  const ch=c.opts[i],ex=q.x&&q.x[ch];
+  const cmp=ok?'':`<div class="cmp"><div class="you"><small>あなたの答え</small><b>${ch}</b>${ex?`<span>${ex}</span>`:''}</div><div class="ans"><small>正解</small><b>${q.a}</b></div></div>`;
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'○ 正解！':'× 残念'}</b>${cmp}<div>${q.why}</div>${q.fig?`<div class="figbox">${q.fig}</div>`:''}</div>
   <button class="big" id="nx">${run.i+1<run.qs.length?'次の問題へ':'結果を見る'}</button>`;
   $('nx').onclick=()=>{run.i++;run.i<run.qs.length?show():result()};
   $('nx').scrollIntoView({block:'nearest',behavior:'smooth'});

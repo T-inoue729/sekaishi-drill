@@ -21,9 +21,9 @@ details{margin-top:22px;background:var(--soft);border-radius:10px;padding:10px 1
 <script>
 const D=[['kodai','古代','オリエント・ギリシア・ローマ・古代中国・古代インド（試作版）','#1f4b6e','#8fb8dd',1],
 ['chusei','中世','中世ヨーロッパ・イスラーム世界・隋唐宋元（試作版）','#2e6b4f','#7fd1a8',1],
-['kinsei','近世','大航海時代・ルネサンス・宗教改革・絶対王政・明清','#a8591a','#e8a768',0],
-['kindai','近代','市民革命・産業革命・帝国主義・アジアの動揺','#6d4c8f','#bda0dd',0],
-['gendai','現代','二つの世界大戦・冷戦・現代世界','#9c3a2e','#e08a7c',0]];
+['kinsei','近世','大航海時代・宗教改革・絶対王政・イスラーム諸帝国・明清（試作版）','#a8591a','#e8a768',1],
+['kindai','近代','市民革命・国民国家・産業革命・帝国主義・アジアの動揺（試作版）','#6d4c8f','#bda0dd',1],
+['gendai','現代','世界大戦・戦間期・冷戦・アジア・アフリカの独立・現代世界（試作版）','#9c3a2e','#e08a7c',1]];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 document.getElementById('hub').innerHTML=D.map((d,i)=>{const s=d[5]?get('kobun-hub-'+d[0]):null;
  return `<a class="dc${d[5]?'':' off'}" ${d[5]?`href="${d[0]}/"`:''} style="--a:${d[3]}"><span class="no">${i+1}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small>

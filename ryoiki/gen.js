@@ -15,14 +15,15 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 let uid=0;
 const ERA_OF={'アケメネス朝':'古代','アレクサンドロス帝国':'古代','ローマ帝国':'古代','漢（前漢）':'古代','フランク王国':'中世','ウマイヤ朝':'中世','アッバース朝':'中世','唐':'中世','モンゴル帝国':'中世','オスマン帝国':'近世','ムガル帝国':'近世','清':'近世'};
 const svg=(v,o)=>{o=o||{};const m=MAPS[v],id='rc'+(uid++);
- let s=`<svg class="map" viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="地図"><rect class="sea" width="${m.w}" height="${m.h}"/><defs><clipPath id="${id}"><path d="${m.land}"/></clipPath></defs><path class="land" d="${m.land}"/>`;
- if(m.bd)s+=`<path class="bd" d="${m.bd}"/>`;
- if(o.poly)s+=`<path class="emp" clip-path="url(#${id})" d="${o.poly}"/>`;
- if(o.hl)s+=`<path class="hl" d="${o.hl}"/>`;
+ /* スタイルシートが古くても表示できるよう、色などは属性でも指定しておく */
+ let s=`<svg class="map" viewBox="0 0 ${m.w} ${m.h}" style="width:100%;height:auto;display:block" role="img" aria-label="地図"><rect class="sea" width="${m.w}" height="${m.h}" fill="#dce9f3"/><defs><clipPath id="${id}"><path d="${m.land}"/></clipPath></defs><path class="land" fill="#ffffff" stroke="#8a8a8a" stroke-width=".5" d="${m.land}"/>`;
+ if(m.bd)s+=`<path class="bd" fill="none" stroke="#c8c8c8" stroke-width=".5" stroke-dasharray="2 2" d="${m.bd}"/>`;
+ if(o.poly)s+=`<path class="emp" fill="#3b5b8c" fill-opacity=".45" stroke="#3b5b8c" stroke-width="1.2" clip-path="url(#${id})" d="${o.poly}"/>`;
+ if(o.hl)s+=`<path class="hl" fill="#3b5b8c" fill-opacity=".55" stroke="#3b5b8c" stroke-width="1.4" d="${o.hl}"/>`;
  (o.marks||[]).forEach(it=>{const x=it.xy[0],y=it.xy[1],left=x>m.w-90;
-  s+=`<circle class="mk${it.ok?' ok':''}" cx="${x}" cy="${y}" r="10"/><text class="ml" x="${x}" y="${y+4}">${it.label}</text>`;
-  if(it.name)s+=`<text class="nm" x="${x+(left?-14:14)}" y="${y+4}" text-anchor="${left?'end':'start'}">${it.name}</text>`});
- (o.dots||[]).forEach(it=>{const x=it.xy[0],y=it.xy[1],left=x>m.w-90;s+=`<circle class="st" cx="${x}" cy="${y}" r="4.5"/><text class="nm" x="${x+(left?-8:8)}" y="${y-6}" text-anchor="${left?'end':'start'}">${it.name}</text>`});
+  s+=`<circle class="mk${it.ok?' ok':''}" fill="${it.ok?'#1d8656':'#3b5b8c'}" stroke="#fff" stroke-width="1.5" cx="${x}" cy="${y}" r="10"/><text class="ml" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" x="${x}" y="${y+4}">${it.label}</text>`;
+  if(it.name)s+=`<text class="nm" fill="#2a2118" font-size="11" font-weight="700" x="${x+(left?-14:14)}" y="${y+4}" text-anchor="${left?'end':'start'}">${it.name}</text>`});
+ (o.dots||[]).forEach(it=>{const x=it.xy[0],y=it.xy[1],left=x>m.w-90;s+=`<circle class="st" fill="#3b5b8c" stroke="#fff" cx="${x}" cy="${y}" r="4.5"/><text class="nm" fill="#2a2118" font-size="11" font-weight="700" x="${x+(left?-8:8)}" y="${y-6}" text-anchor="${left?'end':'start'}">${it.name}</text>`});
  return s+'</svg>'};
 /* ① 領域図 → 国名 ／ ② 領域図 → 都の位置 */
 EMP.forEach((e,i)=>{const era=ERA_OF[e.n]||'古代';

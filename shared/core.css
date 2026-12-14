@@ -90,14 +90,3 @@ textarea{width:100%;font:12px monospace;padding:8px;border:1.5px solid var(--lin
 .tl .y{font-weight:800;color:var(--acc);margin-right:8px}.tl .gap{color:var(--muted);font-size:11px;padding:0 0 0 14px;list-style:none}.tl .gap:before{display:none}
 .cmp{display:grid;gap:8px;margin:8px 0}.cmp>div{border-radius:8px;padding:8px 10px;font-size:14px}.cmp small{display:block;font-size:11px;font-weight:700;opacity:.8}
 .cmp>div{background:var(--card)}.cmp .you{border:2px solid var(--red)}.cmp .ans{border:2px solid var(--green)}.cmp span{display:block;margin-top:4px;font-size:13px;line-height:1.6}
-/* ---- 地図 ---- */
-:root{--sea:#dce9f3}@media (prefers-color-scheme:dark){:root{--sea:#1b2a38}}
-.map{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
-.map .sea{fill:var(--sea)}.map .land{fill:var(--card);stroke:var(--muted);stroke-width:.5}.map .bd{fill:none;stroke:var(--line);stroke-width:.5;stroke-dasharray:2 2}
-.map .mk{fill:var(--acc);stroke:#fff;stroke-width:1.5}.map .mk.ok{fill:var(--green)}.map .ml{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle;font-family:inherit}
-.map .star{fill:#d4380d;font-size:22px;paint-order:stroke;stroke:#fff;stroke-width:2.5px;font-family:inherit}
-.map .nm{font-size:11px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;font-family:inherit}
-.map .rt{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.5;stroke-dasharray:4 3}.map .rt.on{stroke:var(--acc);stroke-width:3.2;opacity:1;stroke-dasharray:none}.map .st{fill:var(--acc);stroke:#fff;stroke-width:1.2}
-.tl small{color:var(--muted);margin-left:4px}
-
-.map .emp{fill:var(--acc);fill-opacity:.45;stroke:var(--acc);stroke-width:1.2}.map .hl{fill:var(--acc);fill-opacity:.55;stroke:var(--acc);stroke-width:1.4}

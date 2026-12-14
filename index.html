@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4b6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="世界史ドリル">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
-<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css?v=20261213b">
+<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css">
 <style>
 :root{--acc:#1f4b6e;--acc-soft:#e1ebf4}@media (prefers-color-scheme:dark){:root{--acc:#8fb8dd;--acc-soft:#1c2c3a}}
 .hub{display:grid;gap:10px;margin-top:14px}
@@ -14,7 +14,7 @@ details{margin-top:22px;background:var(--soft);border-radius:10px;padding:10px 1
 </style></head><body><div class="wrap">
 <header class="top"><div><h1>世界史ドリル</h1><div class="sub">共通テスト「世界史探究」｜縦（国の流れ）と横（同じ時代）でつなぐ</div></div></header>
 <h2>時代をえらぶ</h2><div class="hub" id="hub"></div>
-<h2>時代をこえて</h2><div class="hub" id="hub2"></div>
+<h2>日本史とくらべる</h2><a class="dc" id="jp" href="https://t-inoue729.github.io/nihonshi-drill/link/" style="--a:#8c2f39"><span class="no">日</span><span class="tx"><b>日本史ドリル</b><small>同じ時期の日本と世界をならべて見る（対応表）</small><span class="pg" id="jpg">日本史ドリルへ</span></span></a>
 <details><summary>ホーム画面に追加する（1回だけ）</summary>
 <p><b>iPhone・iPad</b>：Safari で開き、共有ボタン →「ホーム画面に追加」。<br><b>Android</b>：Chrome で開き、右上の︙ →「ホーム画面に追加」（または「アプリをインストール」）。</p>
 <p><b>注意</b>：ホーム画面のアイコンから開いたときと、ブラウザで開いたときでは、学習記録が別々に保存されます。いつも同じ開き方で使ってください。</p></details>
@@ -26,11 +26,11 @@ const D=[['kodai','古代','オリエント・ギリシア・ローマ・古代�
 ['kindai','近代','市民革命・国民国家・産業革命・帝国主義・アジアの動揺（試作版）','#6d4c8f','#bda0dd',1],
 ['gendai','現代','世界大戦・戦間期・冷戦・アジア・アフリカの独立・現代世界（試作版）','#9c3a2e','#e08a7c',1]];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const card=(d,i)=>{const s=d[5]?get('kobun-hub-'+d[0]):null;
- return `<a class="dc${d[5]?'':' off'}" ${d[5]?`href="${d[0]}/"`:''} style="--a:${d[3]};--ad:${d[4]}"><span class="no">${i}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small>
- <span class="pg">${d[5]?(s&&s.n?`習得 ${s.m} / ${s.n} 問`:'はじめる'):'準備中'}</span>${d[5]?`<span class="bar"><i style="width:${s&&s.n?s.m/s.n*100:0}%"></i></span>`:''}</span></a>`};
-document.getElementById('hub').innerHTML=D.map((d,i)=>card(d,i+1)).join('');
-const D2=[['tsushi','通史','地域ごとに、古代から現代までを縦につなぐ（試作版）','#1f6f78','#6fc3c9',1],['chizu','地図','場所と出来事を結びつける・大航海時代の航路（試作版）','#7a5c2e','#d9b27c',1],['ryoiki','領域図・国名・首都','帝国の範囲・アフリカ分割・冷戦期の陣営・国名と首都（試作版）','#3b5b8c','#93b3e6',1]];
-document.getElementById('hub2').innerHTML=D2.map((d,i)=>card(d,'★')).join('');
+document.getElementById('hub').innerHTML=D.map((d,i)=>{const s=d[5]?get('kobun-hub-'+d[0]):null;
+ return `<a class="dc${d[5]?'':' off'}" ${d[5]?`href="${d[0]}/"`:''} style="--a:${d[3]}"><span class="no">${i+1}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small>
+ <span class="pg">${d[5]?(s&&s.n?`習得 ${s.m} / ${s.n} 問`:'はじめる'):'準備中'}</span>${d[5]?`<span class="bar"><i style="width:${s&&s.n?s.m/s.n*100:0}%"></i></span>`:''}</span></a>`}).join('');
+{let m=0,n=0;['kodai','chusei','kinsei','kindai','gendai'].forEach(e=>{const x=get('nihonshi-hub-'+e);if(x&&x.n){m+=x.m;n+=x.n}});
+const u=(()=>{try{return localStorage.getItem('sekai-nihonshi-url')}catch(e){return null}})();if(u)document.getElementById('jp').href=u.replace(/\/?$/,'/')+'link/';
+if(n)document.getElementById('jpg').textContent='日本史ドリル 習得 '+m+' / '+n+' 問（5つの時代の合計）'}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

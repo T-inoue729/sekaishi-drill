@@ -10,7 +10,6 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const uniq=a=>[...new Set(a)];
 
 /* cfg: {key, app, title, sub, rule?, src, T, MODES, Q, build?, stepsFor?, steps?, items?, listLabel?, listTitle?} */
-const BUILD='2026-12-13b';
 function Drill(cfg){
  const {key,T,MODES,Q}=cfg,tag='kobun-'+cfg.app;
  let P=LS(key,{}),run=null,F=LS(key+'-f','all');
@@ -39,7 +38,7 @@ function Drill(cfg){
   ${cfg.items?`<div class="row2"><button class="big ghost" id="lst">${cfg.listLabel}</button></div>`:''}
   <div class="tools"><button class="btn" id="exp">記録を書き出す</button><button class="btn" id="imp">記録を読み込む</button><button class="btn" id="rst">記録をリセット</button></div>
   <div id="bk" hidden><div id="bkh" class="sub"></div><textarea id="bkt" rows="4"></textarea><div class="tools"><button class="btn" id="bkok"></button><button class="btn" id="bkx">閉じる</button><span id="bkm"></span></div></div>
-  <p class="foot">${cfg.src}<br>まちがえた問題は自動で記録され、正解すると記録から消えます。記録はこの端末のブラウザに保存されます。2回続けて正解すると「習得」になります。<br><small>版：${BUILD}</small></p>`;
+  <p class="foot">${cfg.src}<br>まちがえた問題は自動で記録され、正解すると記録から消えます。記録はこの端末のブラウザに保存されます。2回続けて正解すると「習得」になります。</p>`;
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
   document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;setLS(key+'-f',F);home()});
   if(cfg.items)$('lst').onclick=list;

@@ -59,12 +59,12 @@ PAIRS.forEach((pr,pi)=>[[pr[1],pr[2],pr[3]],[pr[3],pr[4],pr[1]]].forEach(([nm,st
 /* 図で整理：①流れ図（SVG）の空欄 ②年表マトリクス（表）の空欄 */
 const flowSvg=(nodes,hide,reveal)=>{
  const W=320,H=44,G=20,h=nodes.length*(H+G)-G+4;
- let s=`<svg class="fig" viewBox="0 0 ${W} ${h}" role="img" aria-label="流れ図">`;
+ let s=`<svg class="fig" viewBox="0 0 ${W} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="流れ図">`;
  nodes.forEach((n,i)=>{const y=i*(H+G)+2,q=i===hide,cls=q?(reveal?'na':'nq'):'nb';
-  s+=`<rect class="${cls}" x="4" y="${y}" width="${W-8}" height="${H}" rx="9"/>`;
-  if(q&&!reveal)s+=`<text class="qm" x="${W/2}" y="${y+H/2+8}" text-anchor="middle">？</text>`;
-  else s+=`<text class="nm" x="16" y="${y+H/2+5}">${n[0]}</text><text class="pt" x="${W-14}" y="${y+H/2+4}" text-anchor="end">${n[1]}</text>`;
-  if(i<nodes.length-1){const x=W/2,y1=y+H+2,y2=y+H+G-3;s+=`<path class="ar" d="M${x} ${y1} V${y2-4}"/><path class="ah" d="M${x-5} ${y2-6} L${x} ${y2} L${x+5} ${y2-6} Z"/>`}
+  s+=`<rect class="${cls}" fill="${q?'#e8eef4':'#ffffff'}" stroke="${q?'#1f4b6e':'#c9c9c9'}" stroke-width="1.5" x="4" y="${y}" width="${W-8}" height="${H}" rx="9"/>`;
+  if(q&&!reveal)s+=`<text class="qm" fill="#1f4b6e" font-size="22" font-weight="900" x="${W/2}" y="${y+H/2+8}" text-anchor="middle">？</text>`;
+  else s+=`<text class="nm" fill="#2a2118" font-size="15" font-weight="700" x="16" y="${y+H/2+5}">${n[0]}</text><text class="pt" fill="#666666" font-size="11" x="${W-14}" y="${y+H/2+4}" text-anchor="end">${n[1]}</text>`;
+  if(i<nodes.length-1){const x=W/2,y1=y+H+2,y2=y+H+G-3;s+=`<path class="ar" fill="none" stroke="#777777" stroke-width="2" d="M${x} ${y1} V${y2-4}"/><path class="ah" fill="#777777" d="M${x-5} ${y2-6} L${x} ${y2} L${x+5} ${y2-6} Z"/>`}
  });return s+'</svg>'};
 const FN={};FLOW.forEach((f,fi)=>f[2].forEach((n,i)=>FN[n[0]]=[f[1],i,n[1],f[0]]));
 FLOW.forEach((f,fi)=>f[2].forEach((n,i)=>{

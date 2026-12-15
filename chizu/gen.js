@@ -2,7 +2,7 @@
 const T={
  where:{name:'地点を選ぶ（ア〜エ）',desc:'説明にあてはまる地点は？',ic:'点'},
  what:{name:'地図で名前を答える',desc:'★の都市・地点は？',ic:'★'},
- route:{name:'航路を答える',desc:'太線の航路を進んだ航海者は？',ic:'航'}
+ route:{name:'航路・経路を答える',desc:'太い線は、何の航路・旅・遠征？',ic:'航'}
 };
 const Q=[];
 const LB='アイウエ';
@@ -12,9 +12,11 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const svgMap=(v,items,routes)=>{const m=MAPS[v];
  /* スタイルシートが古くても表示できるよう、色などは属性でも指定しておく */
  let s=`<svg class="map" viewBox="0 0 ${m.w} ${m.h}" style="width:100%;height:auto;display:block" role="img" aria-label="地図"><rect class="sea" width="${m.w}" height="${m.h}" fill="#dce9f3"/><path class="land" fill="#ffffff" stroke="#8a8a8a" stroke-width=".5" d="${m.land}"/><path class="bd" fill="none" stroke="#c8c8c8" stroke-width=".5" stroke-dasharray="2 2" d="${m.bd}"/>`;
- (routes||[]).forEach(r=>{const d=r.pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('');s+=`<path class="rt${r.on?' on':''}" fill="none" stroke="${r.on?'#7a5c2e':'#888888'}" stroke-width="${r.on?3.2:1.6}" ${r.on?'':'stroke-dasharray="4 3" opacity=".5"'} d="${d}"/>`;
-  if(r.on){const a=r.pts[0],b=r.pts[r.pts.length-1];s+=`<circle class="st" fill="#7a5c2e" stroke="#fff" cx="${a[0]}" cy="${a[1]}" r="4"/><circle class="st" fill="#7a5c2e" stroke="#fff" cx="${b[0]}" cy="${b[1]}" r="4"/>`}
-  if(r.name){const b=r.pts[r.pts.length-1];s+=`<text class="nm" fill="#2a2118" font-size="11" font-weight="700" x="${b[0]-8}" y="${b[1]-8}" text-anchor="end">${r.name}</text>`}});
+ (routes||[]).forEach(r=>{const col=r.on?'#7a5c2e':'#888888';
+  r.segs.forEach(sg=>{const d=sg.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('');s+=`<path class="rt${r.on?' on':''}" fill="none" stroke="${col}" stroke-width="${r.on?3.2:1.6}" ${r.on?'':'stroke-dasharray="4 3" opacity=".5"'} d="${d}"/>`});
+  const a0=r.segs[0][0],sl=r.segs[r.segs.length-1],b0=sl[sl.length-1];
+  if(r.on){s+=`<circle class="st" fill="#7a5c2e" stroke="#fff" cx="${a0[0]}" cy="${a0[1]}" r="4"/><circle class="st" fill="#7a5c2e" stroke="#fff" cx="${b0[0]}" cy="${b0[1]}" r="4"/>`}
+  if(r.name){const left=b0[0]>MAPS[v].w-90||b0[0]>MAPS[v].w/2;s+=`<text class="nm" fill="#2a2118" font-size="11" font-weight="700" x="${b0[0]+(left?-8:8)}" y="${b0[1]-8}" text-anchor="${left?'end':'start'}">${r.name}</text>`}});
  (items||[]).forEach(it=>{const x=it.xy[0],y=it.xy[1],left=x>m.w-90;
   if(it.star)s+=`<text class="star" fill="#d4380d" font-size="22" x="${x}" y="${y+7}" text-anchor="middle">★</text>`;
   else s+=`<circle class="mk${it.ok?' ok':''}" fill="${it.ok?'#1d8656':'#7a5c2e'}" stroke="#fff" stroke-width="1.5" cx="${x}" cy="${y}" r="10"/><text class="ml" fill="#fff" font-size="12" font-weight="800" text-anchor="middle" x="${x}" y="${y+4}">${it.label}</text>`;
@@ -43,14 +45,16 @@ PLACES.forEach((pl,i)=>{
   x:Object.fromEntries(d.map(o=>[o.n,`<b>${o.n}</b>は、${o.d}。地図では別の場所にあります。`])),
   fig:svgMap(pl.v,[{xy:pl.xy,star:1,name:pl.n}]),why:`<b>${pl.n}</b>：${pl.d}`});
 });
-/* ③ 航路を答える */
+/* ③ 航路・経路を答える（航海・旅・遠征） */
 ROUTES.forEach((r,i)=>{
- const all=ROUTES.map((q,k)=>({pts:q.pts,on:k===i})),others=ROUTES.filter(q=>q!==r).map(q=>q.n);
- const d=[...others,'マゼラン'];
- Q.push({id:'r'+i,t:'route',f:'world',a:r.n,d,
-  p:`<div class="sub">【世界（航路）】地図の太い線は、ある航海者の航路を示している。航海者は？</div>`,pf:svgMap('world',[],all),
-  x:{...Object.fromEntries(ROUTES.filter(q=>q!==r).map(q=>[q.n,`これは<b>${q.n}</b>の航路です（${q.d}）。`])),'マゼラン':'<b>マゼラン</b>一行は、1519〜22年に、南アメリカ南端をまわって太平洋を横断し、世界周航を達成しました。'},
-  fig:svgMap('world',[],ROUTES.map((q,k)=>({pts:q.pts,on:k===i,name:k===i?q.n:''}))),why:`<b>${r.n}</b>：${r.d}`});
+ const sameV=ROUTES.filter(q=>q!==r&&q.v===r.v),sameG=ROUTES.filter(q=>q!==r&&q.g===r.g&&q.v!==r.v),rest=ROUTES.filter(q=>q!==r&&q.v!==r.v&&q.g!==r.g);
+ const d=uniq([...sperm(sameV,i+3),...sperm(sameG,i+5),...sperm(rest,i+7)].map(q=>q.n)).slice(0,3);
+ const inView=ROUTES.filter(q=>q.v===r.v);
+ Q.push({id:'r'+i,t:'route',f:'route',a:r.n,d,
+  p:`<div class="sub">【${VIEWS[r.v]}】地図の太い線は、歴史上の有名な航路・旅・遠征の経路です。何の経路でしょう？</div>`,
+  pf:svgMap(r.v,[],inView.map(q=>({segs:q.segs,on:q===r}))),
+  x:Object.fromEntries(d.map(n=>{const q=ROUTES.find(z=>z.n===n);return [n,`これは<b>${n}</b>の経路です（${q.d}）。`]})),
+  fig:svgMap(r.v,[],inView.map(q=>({segs:q.segs,on:q===r,name:q===r?q.n:''}))),why:`<b>${r.n}</b>：${r.d}`});
 });
-const tl=()=>Object.keys(VIEWS).filter(v=>v!=='world').map(v=>({t:VIEWS[v]+PLACES.filter(p=>p.v===v).map(p=>p.n+p.d).join(''),
+const tl=()=>Object.keys(VIEWS).filter(v=>['med','wasia','india','easia'].includes(v)).map(v=>({t:VIEWS[v]+PLACES.filter(p=>p.v===v).map(p=>p.n+p.d).join(''),
  h:`<div class="wh"><b>${VIEWS[v]}</b><span class="obj">地点の一覧</span></div><div class="wm">${PLACES.filter(p=>p.v===v).map(p=>`<span><b>${p.n}</b>　${p.d}</span>`).join('')}</div>`}));

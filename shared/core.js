@@ -10,6 +10,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const uniq=a=>[...new Set(a)];
 
 /* cfg: {key, app, title, sub, rule?, src, T, MODES, Q, build?, stepsFor?, steps?, items?, listLabel?, listTitle?} */
+const BUILD='2026-12-13b';
 function Drill(cfg){
  const {key,T,MODES,Q}=cfg,tag='kobun-'+cfg.app;
  let P=LS(key,{}),run=null,F=LS(key+'-f','all');
@@ -17,7 +18,8 @@ function Drill(cfg){
  const mastered=id=>(P[id]?.s||0)>=2;
  const pct=(m,n)=>n?m/n*100:0;
  const stat=ids=>({n:ids.length,m:ids.filter(mastered).length});
- const ofType=t=>Q.filter(q=>inF(q)&&(t==='all'?true:t==='wrong'?(P[q.id]?.last==='ng'):q.t===t));
+ const N=cfg.n||10,virt=t=>cfg.virtual&&cfg.virtual.includes(t);
+ const ofType=t=>Q.filter(q=>inF(q)&&(t==='all'||virt(t)?true:t==='wrong'?(P[q.id]?.last==='ng'):q.t===t));
  const esc=s=>String(s).replace(/"/g,'&quot;');
  /* ハブ画面の進捗表示用に、習得数を保存 */
  const sync=()=>{const s=stat(Q.map(q=>q.id));setLS('kobun-hub-'+cfg.app,{m:s.m,n:s.n})};
@@ -31,14 +33,14 @@ function Drill(cfg){
   <div class="total"><b>${all.m}</b> / ${all.n} 問 習得<div class="bar"><i style="width:${pct(all.m,all.n)}%"></i></div></div></header>
   ${cfg.rule?`<div class="rule">${cfg.rule}</div>`:''}
   ${cfg.filters?`<h2>地域でしぼる</h2><div class="chips">${cfg.filters.map(f=>`<button class="chip${F===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>`:''}
-  <div class="row2"><button class="big" data-go="all">ぜんぶ混ぜて10問</button><button class="big ghost" data-go="wrong" ${wr?'':'disabled'}>${wr?`復習する<small>まちがえた問題 あと${wr}問（最大10問）</small>`:`復習する<small>復習する問題はありません</small>`}</button></div>
+  <div class="row2"><button class="big" data-go="all">ぜんぶ混ぜて${N}問</button><button class="big ghost" data-go="wrong" ${wr?'':'disabled'}>${wr?`復習する<small>まちがえた問題 あと${wr}問（最大${N}問）</small>`:`復習する<small>復習する問題はありません</small>`}</button></div>
   <h2>種類をえらぶ</h2><div class="grid">${MODES.map((t,i)=>{const s=stat(ofType(t).map(q=>q.id));
    return `<button class="card" data-go="${t}" ${s.n?'':'disabled'}><span class="ic">${T[t].ic}</span><span class="tx"><b>${i+1}　${T[t].name}</b><small>${T[t].desc}</small>
-   <span class="n">${s.m} / ${s.n} 習得</span><span class="bar"><i style="width:${pct(s.m,s.n)}%"></i></span></span></button>`}).join('')}</div>
+   ${virt(t)?'<span class="n">毎回ちがう問題が出ます</span>':`<span class="n">${s.m} / ${s.n} 習得</span><span class="bar"><i style="width:${pct(s.m,s.n)}%"></i></span>`}</span></button>`}).join('')}</div>
   ${cfg.items?`<div class="row2"><button class="big ghost" id="lst">${cfg.listLabel}</button></div>`:''}
   <div class="tools"><button class="btn" id="exp">記録を書き出す</button><button class="btn" id="imp">記録を読み込む</button><button class="btn" id="rst">記録をリセット</button></div>
   <div id="bk" hidden><div id="bkh" class="sub"></div><textarea id="bkt" rows="4"></textarea><div class="tools"><button class="btn" id="bkok"></button><button class="btn" id="bkx">閉じる</button><span id="bkm"></span></div></div>
-  <p class="foot">${cfg.src}<br>まちがえた問題は自動で記録され、正解すると記録から消えます。記録はこの端末のブラウザに保存されます。2回続けて正解すると「習得」になります。</p>`;
+  <p class="foot">${cfg.src}<br>まちがえた問題は自動で記録され、正解すると記録から消えます。記録はこの端末のブラウザに保存されます。2回続けて正解すると「習得」になります。<br><small>版：${BUILD}</small></p>`;
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
   document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;setLS(key+'-f',F);home()});
   if(cfg.items)$('lst').onclick=list;
@@ -55,7 +57,7 @@ function Drill(cfg){
  function start(t){
   const pool=ofType(t);if(!pool.length)return;
   const ng=shuf(pool.filter(q=>!mastered(q.id))),ok=shuf(pool.filter(q=>mastered(q.id)));
-  run={t,qs:[...ng,...ok].slice(0,10),i:0,sc:0,miss:[]};show();
+  run={t,qs:(cfg.pick&&cfg.pick(t,pool,mastered))||[...ng,...ok].slice(0,N),i:0,sc:0,miss:[]};show();
  }
  function show(){
   const q=run.qs[run.i];run.cur={q,opts:(cfg.build||defBuild)(q),done:false};
@@ -90,7 +92,7 @@ function Drill(cfg){
   <p class="sub">${s===n?'全問正解！すばらしい。':s>=n*.7?'よくできました。まちがえた問題をもう一度。':'まずは解説を読んで、もう一度挑戦しましょう。'}</p>
   ${run.miss.length?`<h2>まちがえた問題</h2>${run.miss.map(q=>`<div class="miss"><div class="qtext">${q.p}</div><div class="fb ng"><div>正解：<b>${q.a}</b><br>${q.why}</div></div></div>`).join('')}`:''}
   <p class="sub" id="pend">${w?`復習待ち：あと${w}問`:'復習待ち：なし'}</p>
-  <div class="row2">${run.t==='wrong'&&!w?'':`<button class="big" id="again">${run.t==='wrong'?'もう一度（次の復習へ）':'もう10問'}</button>`}${run.miss.length?'<button class="big ghost" id="redo">まちがえた問題をやり直す</button>':''}<button class="big ghost" id="hm">ホーム</button></div>`;
+  <div class="row2">${run.t==='wrong'&&!w?'':`<button class="big" id="again">${run.t==='wrong'?'もう一度（次の復習へ）':`もう${run.qs.length}問`}</button>`}${run.miss.length?'<button class="big ghost" id="redo">まちがえた問題をやり直す</button>':''}<button class="big ghost" id="hm">ホーム</button></div>`;
   if($('again'))$('again').onclick=()=>start(run.t);$('hm').onclick=home;
   if($('redo'))$('redo').onclick=()=>{const m=run.miss,t=run.t;run={t,qs:shuf(m),i:0,sc:0,miss:[]};show()};
   window.scrollTo(0,0);

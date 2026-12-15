@@ -56,5 +56,5 @@ ROUTES.forEach((r,i)=>{
   x:Object.fromEntries(d.map(n=>{const q=ROUTES.find(z=>z.n===n);return [n,`これは<b>${n}</b>の経路です（${q.d}）。`]})),
   fig:svgMap(r.v,[],inView.map(q=>({segs:q.segs,on:q===r,name:q===r?q.n:''}))),why:`<b>${r.n}</b>：${r.d}`});
 });
-const tl=()=>Object.keys(VIEWS).filter(v=>['med','wasia','india','easia'].includes(v)).map(v=>({t:VIEWS[v]+PLACES.filter(p=>p.v===v).map(p=>p.n+p.d).join(''),
- h:`<div class="wh"><b>${VIEWS[v]}</b><span class="obj">地点の一覧</span></div><div class="wm">${PLACES.filter(p=>p.v===v).map(p=>`<span><b>${p.n}</b>　${p.d}</span>`).join('')}</div>`}));
+const tl=()=>[...Object.keys(VIEWS).filter(v=>['med','wasia','india','easia'].includes(v)).map(v=>({t:VIEWS[v]+PLACES.filter(p=>p.v===v).map(p=>p.n+p.d).join(''),
+ h:`<div class="wh"><b>${VIEWS[v]}</b><span class="obj">地点の一覧</span></div><div class="wm">${PLACES.filter(p=>p.v===v).map(p=>`<span><b>${p.n}</b>　${p.d}</span>`).join('')}</div>`})),{t:'航路・経路'+ROUTES.map(r=>r.n+r.d).join(''),h:`<div class="wh"><b>航路・経路</b><span class="obj">${ROUTES.length}本</span></div><div class="wm">${ROUTES.map(r=>`<span><b>${r.n}</b>　${r.d}</span>`).join('')}</div>`}];

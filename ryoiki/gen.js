@@ -46,6 +46,7 @@ EMP.forEach((e,i)=>{const era=ERA_OF[e.n]||'古代';
   why:`<b>${e.n}</b>の都は、<b>${e.cap.n}</b>（地図の「${ans}」）です。`});
 });
 /* ③ アフリカ分割（1914年ごろ）：植民地とした国 */
+const CNOTE={'エジプト':'注：1914年にイギリスの保護国となりました（実質は、1882年からイギリスが占領していました）。','スーダン':'注：イギリスとエジプトの共同統治という形でしたが、実質はイギリスの支配でした。'};
 const COLS=['イギリス','フランス','ドイツ','イタリア','ポルトガル','ベルギー','独立を保った'];
 const colEx=p=>COL.filter(c=>c[2]===p).map(c=>c[1]).slice(0,4).join('・');
 COL.forEach((c,i)=>{const d=sperm(COLS.filter(x=>x!==c[2]),i+9).slice(0,3);
@@ -53,7 +54,7 @@ COL.forEach((c,i)=>{const d=sperm(COLS.filter(x=>x!==c[2]),i+9).slice(0,3);
   p:`<div class="sub">【アフリカ（1914年ごろ）】地図で色をつけた地域（現在の国の範囲）は、第一次世界大戦のころ、どの国の植民地でしたか。</div>`,
   pf:svg('afr',{hl:CP[c[0]].afr}),
   x:Object.fromEntries(d.map(p=>[p,p==='独立を保った'?'独立を保ったのは、エチオピアとリベリアだけです。':`<b>${p}</b>の植民地は、${colEx(p)}などです。`])),
-  fig:svg('afr',{hl:CP[c[0]].afr}),why:`<b>${c[1]}</b>（現在の国名）は、<b>${c[2]}</b>${c[2]==='独立を保った'?'':'の植民地（保護国）'}でした。`});
+  fig:svg('afr',{hl:CP[c[0]].afr}),why:`<b>${c[1]}</b>（現在の国名）は、<b>${c[2]}</b>${c[2]==='独立を保った'?'':'の植民地（保護国）'}でした。${CNOTE[c[1]]?'<br>'+CNOTE[c[1]]:''}`});
 });
 /* ④ 冷戦期のヨーロッパ：陣営 */
 const BN={west:'西側（NATOなど）',east:'東側（ワルシャワ条約機構など）',neutral:'中立・非同盟'},BK=['west','east','neutral'];

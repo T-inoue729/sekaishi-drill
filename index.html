@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4b6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="世界史ドリル">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
-<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css?v=20261217a">
+<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css?v=20261217b">
 <style>
 :root{--acc:#1f4b6e;--acc-soft:#e1ebf4}@media (prefers-color-scheme:dark){:root{--acc:#8fb8dd;--acc-soft:#1c2c3a}}
 .hub{display:grid;gap:10px;margin-top:14px}
@@ -30,7 +30,8 @@ const card=(d,i)=>{const s=d[5]?get('kobun-hub-'+d[0]):null;
  return `<a class="dc${d[5]?'':' off'}" ${d[5]?`href="${d[0]}/"`:''} style="--a:${d[3]};--ad:${d[4]}"><span class="no">${i}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small>
  <span class="pg">${d[5]?(s&&s.n?`習得 ${s.m} / ${s.n} 問`:'はじめる'):'準備中'}</span>${d[5]?`<span class="bar"><i style="width:${s&&s.n?s.m/s.n*100:0}%"></i></span>`:''}</span></a>`};
 document.getElementById('hub').innerHTML=D.map((d,i)=>card(d,i+1)).join('');
-const D2=[['sogo','総合問題','5つの時代と通史を、まとめて・模擬テスト（20問）（試作版）','#8a6d1f','#e0c068',1],['tsushi','通史','地域ごとに、古代から現代までを縦につなぐ（試作版）','#1f6f78','#6fc3c9',1],['chizu','地図','場所と出来事を結びつける・大航海時代の航路（試作版）','#7a5c2e','#d9b27c',1],['ryoiki','領域図・国名・首都','帝国の範囲・アフリカ分割・冷戦期の陣営・国名と首都（試作版）','#3b5b8c','#93b3e6',1]];
+const D2=[['sogo','総合問題','5つの時代と通史を、まとめて・模擬テスト（20問）（試作版）','#8a6d1f','#e0c068',1],['tsushi','通史','地域ごとに、古代から現代までを縦につなぐ（試作版）','#1f6f78','#6fc3c9',1],['chizu','地図','場所と出来事を結びつける・大航海時代の航路（試作版）','#7a5c2e','#d9b27c',1],['ryoiki','領域図・国名・首都','帝国の範囲・アフリカ分割・冷戦期の陣営・国名と首都（試作版）','#3b5b8c','#93b3e6',1],
+['shuhen','周辺地域','東南アジア・ラテンアメリカ・東欧とバルカン（試作版）','#4a7a2f','#a9d37f',1]];
 document.getElementById('hub2').innerHTML=D2.map((d,i)=>card(d,'★')).join('');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

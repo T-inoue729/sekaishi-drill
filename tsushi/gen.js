@@ -1,24 +1,27 @@
 /* 通史ドリルの問題づくり：時代をまたいで「地域ごとの縦の流れ」をつかむ */
 const T={
- era:{name:'時代を答える',desc:'この出来事は、どの時代？',ic:'時'},
+ era:{name:'世紀を答える',desc:'この出来事は、何世紀？',ic:'時'},
  odd:{name:'時代のちがう出来事',desc:'1つだけちがう時代の出来事は？',ic:'異'},
  order:{name:'通史の並べ替え',desc:'時代をまたいで古い順に並べる',ic:'序'},
  flow:{name:'通史の流れ図',desc:'時代をつなぐ流れ図の空欄を埋める',ic:'図'}
 };
 const Q=[];
-const ERD=['オリエント・ギリシア・ローマ、秦・漢など','封建社会・イスラーム帝国・隋唐宋元など','大航海時代・絶対王政・明清・イスラーム諸帝国など','市民革命・産業革命・帝国主義・アジアの動揺など','二つの世界大戦・冷戦・現代世界など'];
 const fmtY=y=>y<0?'前'+(-y)+'年':y+'年';
 const lbl=e=>e[4]||fmtY(e[2]);
 const rng=s=>()=>(s=(s*1664525+1013904223)%4294967296)/4294967296;
 const perm=(n,seed)=>{const r=rng(seed*7919+13),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const TK=Object.keys(THREADS);
 const by=(th,ei)=>TEV.filter(e=>e[0]===th&&e[1]===ei&&!e[5]).sort((a,b)=>a[2]-b[2]);
-/* ① 時代を答える（各地域・各時代から、1つおきに出題） */
+/* ① 世紀を答える（各地域・各時代から、1つおきに出題）。選択肢は正解を含む連続4世紀（古い順） */
+const cenIx=y=>y<0?-Math.ceil(-y/100):Math.ceil(y/100)-1;
+const cenName=k=>k<0?'前'+(-k)+'世紀':(k+1)+'世紀';
+const cenRange=k=>k<0?`前${-k*100}〜前${-k*100-99}年`:`${k*100+1}〜${k*100+100}年`;
 TK.forEach(th=>ERAS.forEach((er,ei)=>by(th,ei).forEach((e,i)=>{if(i%2)return;
- Q.push({id:'e'+th+ei+'-'+i,t:'era',f:th,fixed:true,o:ERAS.slice(),a:er,d:ERAS.filter(x=>x!==er),
-  p:`<div class="sub">【${THREADS[th]}】次の出来事は、どの時代のこと？</div><div class="ex">${e[3]}</div>`,
-  x:Object.fromEntries(ERAS.map((x,k)=>[x,`${x}は、${ERD[k]}の時代です。`])),
-  why:`${lbl(e)}　${e[3]} → <b>${er}</b>`});
+ const k=cenIx(e[2]),st=Math.min(k-(i/2+ei+th.charCodeAt(0))%4,17),ks=[0,1,2,3].map(n=>st+n),o=ks.map(cenName),a=cenName(k);
+ Q.push({id:'e'+th+ei+'-'+i,t:'era',f:th,fixed:true,o,a,d:o.filter(x=>x!==a),
+  p:`<div class="sub">【${THREADS[th]}】次の出来事は、何世紀のこと？</div><div class="ex">${e[3]}</div>`,
+  x:Object.fromEntries(ks.map(n=>[cenName(n),`${cenName(n)}は、${cenRange(n)}です。`])),
+  why:`${lbl(e)}　${e[3]} → <b>${a}</b>（${er}）`});
 })));
 /* ② 1つだけちがう時代の出来事 */
 TK.forEach(th=>ERAS.forEach((er,ei)=>{const X=by(th,ei);if(X.length<3)return;

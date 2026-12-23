@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4b6e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="世界史ドリル">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
-<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css?v=20261217e">
+<title>世界史ドリル</title><link rel="stylesheet" href="shared/core.css?v=20261218a">
 <style>
 :root{--acc:#1f4b6e;--acc-soft:#e1ebf4}@media (prefers-color-scheme:dark){:root{--acc:#8fb8dd;--acc-soft:#1c2c3a}}
 .hub{display:grid;gap:10px;margin-top:14px}
@@ -20,18 +20,17 @@ details{margin-top:22px;background:var(--soft);border-radius:10px;padding:10px 1
 <p><b>注意</b>：ホーム画面のアイコンから開いたときと、ブラウザで開いたときでは、学習記録が別々に保存されます。いつも同じ開き方で使ってください。</p></details>
 <p class="foot">2回続けて正解すると「習得」になります。学習記録はこの端末のブラウザに保存されます。</p></div>
 <script>
-const D=[['kodai','古代','オリエント・ギリシア・ローマ・古代中国・古代インド','#1f4b6e','#8fb8dd',1],
-['chusei','中世','中世ヨーロッパ・イスラーム世界・隋唐宋元','#2e6b4f','#7fd1a8',1],
-['kinsei','近世','大航海時代・宗教改革・絶対王政・イスラーム諸帝国・明清','#a8591a','#e8a768',1],
-['kindai','近代','市民革命・国民国家・産業革命・帝国主義・アジアの動揺','#6d4c8f','#bda0dd',1],
-['gendai','現代','世界大戦・戦間期・冷戦・アジア・アフリカの独立・現代世界','#9c3a2e','#e08a7c',1]];
+const D=[['kodai','古代','オリエント・ギリシア・ローマ・古代中国・古代インド（試作版）','#1f4b6e','#8fb8dd',1],
+['chusei','中世','中世ヨーロッパ・イスラーム世界・隋唐宋元（試作版）','#2e6b4f','#7fd1a8',1],
+['kinsei','近世','大航海時代・宗教改革・絶対王政・イスラーム諸帝国・明清（試作版）','#a8591a','#e8a768',1],
+['kindai','近代','市民革命・国民国家・産業革命・帝国主義・アジアの動揺（試作版）','#6d4c8f','#bda0dd',1],
+['gendai','現代','世界大戦・戦間期・冷戦・アジア・アフリカの独立・現代世界（試作版）','#9c3a2e','#e08a7c',1]];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const card=(d,i)=>{const s=d[5]?get('kobun-hub-'+d[0]):null;
  return `<a class="dc${d[5]?'':' off'}" ${d[5]?`href="${d[0]}/"`:''} style="--a:${d[3]};--ad:${d[4]}"><span class="no">${i}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small>
  <span class="pg">${d[5]?(s&&s.n?`習得 ${s.m} / ${s.n} 問`:'はじめる'):'準備中'}</span>${d[5]?`<span class="bar"><i style="width:${s&&s.n?s.m/s.n*100:0}%"></i></span>`:''}</span></a>`};
 document.getElementById('hub').innerHTML=D.map((d,i)=>card(d,i+1)).join('');
-const D2=[['sogo','総合問題','5つの時代と通史を、まとめて・模擬テスト（20問）','#8a6d1f','#e0c068',1],['tsushi','通史','地域ごとに、古代から現代までを縦につなぐ','#1f6f78','#6fc3c9',1],['chizu','地図','場所と出来事を結びつける・大航海時代の航路','#7a5c2e','#d9b27c',1],['ryoiki','領域図・国名・首都','帝国の範囲・アフリカ分割・冷戦期の陣営・国名と首都','#3b5b8c','#93b3e6',1],
-['shuhen','周辺地域','東南アジア・ラテンアメリカ・東欧・ロシア','#4a7a2f','#a9d37f',1]];
+const D2=[['sogo','総合問題','5つの時代と通史を、まとめて・模擬テスト（20問）（試作版）','#8a6d1f','#e0c068',1],['tsushi','通史','地域ごとに、古代から現代までを縦につなぐ（試作版）','#1f6f78','#6fc3c9',1],['chizu','地図','場所と出来事を結びつける・大航海時代の航路（試作版）','#7a5c2e','#d9b27c',1],['ryoiki','領域図・国名・首都','帝国の範囲・アフリカ分割・冷戦期の陣営・国名と首都（試作版）','#3b5b8c','#93b3e6',1]];
 document.getElementById('hub2').innerHTML=D2.map((d,i)=>card(d,'★')).join('');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
